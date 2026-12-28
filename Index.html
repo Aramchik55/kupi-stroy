@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kupi Stroy</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f5f7;color:#222}
+header{background:#ffb800;padding:20px;text-align:center}
+header h1{margin:0;font-size:30px}
+header p{margin:6px 0 0}
+.search{padding:15px}
+.search input{width:100%;padding:14px;border:1px solid #ddd;border-radius:10px;font-size:16px}
+h2{padding:0 15px}
+.categories{display:flex;gap:10px;padding:10px 15px;overflow:auto}
+.categories span{background:white;padding:12px;border-radius:10px;white-space:nowrap}
+.products{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:15px}
+.product{background:white;border-radius:12px;padding:12px;text-align:center}
+.product .photo{font-size:55px;padding:15px}
+.product h3{font-size:16px}
+.price{font-weight:bold;color:#e69500;font-size:19px}
+button{background:#ffb800;border:0;padding:12px;border-radius:8px;font-weight:bold;width:100%;cursor:pointer}
+.cart{position:fixed;bottom:0;background:#222;color:white;width:100%;padding:15px;text-align:center}
+</style>
+</head>
+<body>
+<header>
+<h1>🏗️ KUPI STROY</h1>
+<p>Всё для строительства и ремонта</p>
+</header>
+<div class="search">
+<input id="search" placeholder="Поиск строительных товаров..." oninput="filterProducts()">
+</div>
+<h2>Категории</h2>
+<div class="categories">
+<span>🧱 Кирпич</span>
+<span>🪵 Дерево</span>
+<span>🎨 Краски</span>
+<span>🔨 Инструменты</span>
+<span>🧰 Другое</span>
+</div>
+<h2>Популярные товары</h2>
+<div class="products" id="products">
+<div class="product"><div class="photo">🧱</div><h3>Кирпич</h3><p class="price">Цена по запросу</p><button onclick="addCart('Кирпич')">В корзину</button></div>
+<div class="product"><div class="photo">🪵</div><h3>Доска</h3><p class="price">Цена по запросу</p><button onclick="addCart('Доска')">В корзину</button></div>
+<div class="product"><div class="photo">🎨</div><h3>Краска</h3><p class="price">Цена по запросу</p><button onclick="addCart('Краска')">В корзину</button></div>
+<div class="product"><div class="photo">🔨</div><h3>Инструменты</h3><p class="price">Цена по запросу</p><button onclick="addCart('Инструменты')">В корзину</button></div>
+</div>
+<div class="cart" id="cart">🛒 Корзина: 0 товаров</div>
+<script>
+let count=0;
+function addCart(name){
+count++;
+document.getElementById('cart').textContent='🛒 Корзина: '+count+' товаров';
+}
+function filterProducts(){
+let q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.product').forEach(p=>{
+p.style.display=p.textContent.toLowerCase().includes(q)?'block':'none';
+});
+}
+</script>
+</body>
+</html>
